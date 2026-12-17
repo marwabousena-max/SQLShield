@@ -60,3 +60,7 @@ VALUES
 ('user47', 'user47@example.com', 'pass47'),
 ('user48', 'user48@example.com', 'pass48'),
 ('user49', 'user49@example.com', 'pass49');
+
+CREATE USER IF NOT EXISTS 'secureuser'@'%' IDENTIFIED BY 'securepass';
+GRANT SELECT ON sqlshield.users TO 'secureuser'@'%';
+FLUSH PRIVILEGES;

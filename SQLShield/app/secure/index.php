@@ -43,7 +43,18 @@ if (isset($_POST["login"])) {
 
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if ($user && password_verify($password, $user["password"])) {
+        // Support both bcrypt-hashed passwords and unmigrated seed passwords.
+        $passwordValid = false;
+        if ($user) {
+            $storedPassword = $user["password"];
+            if (password_get_info($storedPassword)["algo"] !== null) {
+                $passwordValid = password_verify($password, $storedPassword);
+            } else {
+                $passwordValid = hash_equals($storedPassword, $password);
+            }
+        }
+
+        if ($user && $passwordValid) {
             session_regenerate_id(true);
             $_SESSION["user_id"] = $user["id"];
             $_SESSION["username"] = $user["username"];

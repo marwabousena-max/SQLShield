@@ -24,6 +24,24 @@ services:
     networks:
       - sqlshield-network
 
+  waf:
+    image: owasp/modsecurity-crs:apache
+    container_name: sqlshield-waf
+    ports:
+      - "127.0.0.1:8084:8080"
+    environment:
+      - SERVERNAME=localhost
+      - BACKEND=http://secure:80
+      - PORT=8080
+      - MODSEC_RULE_ENGINE=On
+      - BLOCKING_PARANOIA=1
+    volumes:
+      - ./waf/REQUEST-900-CUSTOM-SQLI.conf:/etc/modsecurity.d/owasp-crs/rules/REQUEST-900-CUSTOM-SQLI.conf:ro
+    depends_on:
+      - secure
+    networks:
+      - sqlshield-network
+
   db:
     image: mysql:8.0
     container_name: sqlshield-db

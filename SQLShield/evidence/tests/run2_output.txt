@@ -1,0 +1,48 @@
+# SQLShield pytest run 2 | started 2026-12-17 22:29:57 +0200 | finished 2026-12-17 22:30:04 +0200 | exit code 0
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-8.3.5, pluggy-1.7.0 -- D:\3\Cyber\Omar e 3almy el gamed el gamel el mafe4 zyo el el kol by7bo number 1 wa 2 wa 3 wa 7agat ktera kda\Project\SQLShield\.venv\Scripts\python.exe
+rootdir: D:\3\Cyber\Omar e 3almy el gamed el gamel el mafe4 zyo el el kol by7bo number 1 wa 2 wa 3 wa 7agat ktera kda\Project\SQLShield
+collecting ... collected 39 items
+
+tests/test_sqlshield.py::test_tc01_valid_login[vulnerable-http://127.0.0.1:8080/] PASSED [  2%]
+tests/test_sqlshield.py::test_tc01_valid_login[secure_direct-http://127.0.0.1:8083/] PASSED [  5%]
+tests/test_sqlshield.py::test_tc01_valid_login[secure_waf-http://127.0.0.1:8084/] PASSED [  7%]
+tests/test_sqlshield.py::test_tc02_valid_search[vulnerable-http://127.0.0.1:8080/] PASSED [ 10%]
+tests/test_sqlshield.py::test_tc02_valid_search[secure_direct-http://127.0.0.1:8083/] PASSED [ 12%]
+tests/test_sqlshield.py::test_tc02_valid_search[secure_waf-http://127.0.0.1:8084/] PASSED [ 15%]
+tests/test_sqlshield.py::test_auth_bypass_vulnerable_succeeds[TC03_auth_bypass_hash_comment] PASSED [ 17%]
+tests/test_sqlshield.py::test_auth_bypass_vulnerable_succeeds[TC04_auth_bypass_dash_comment] PASSED [ 20%]
+tests/test_sqlshield.py::test_auth_bypass_vulnerable_succeeds[TC05_auth_bypass_or_tautology] PASSED [ 23%]
+tests/test_sqlshield.py::test_auth_bypass_secure_direct_blocked[TC03_auth_bypass_hash_comment] PASSED [ 25%]
+tests/test_sqlshield.py::test_auth_bypass_secure_direct_blocked[TC04_auth_bypass_dash_comment] PASSED [ 28%]
+tests/test_sqlshield.py::test_auth_bypass_secure_direct_blocked[TC05_auth_bypass_or_tautology] PASSED [ 30%]
+tests/test_sqlshield.py::test_auth_bypass_waf_blocked[TC03_auth_bypass_hash_comment] PASSED [ 33%]
+tests/test_sqlshield.py::test_auth_bypass_waf_blocked[TC04_auth_bypass_dash_comment] PASSED [ 35%]
+tests/test_sqlshield.py::test_auth_bypass_waf_blocked[TC05_auth_bypass_or_tautology] PASSED [ 38%]
+tests/test_sqlshield.py::test_tc06_error_based_probe_vulnerable_leaks PASSED [ 41%]
+tests/test_sqlshield.py::test_tc06_error_based_probe_secure_direct_blocked PASSED [ 43%]
+tests/test_sqlshield.py::test_tc06_error_based_probe_waf_blocked PASSED  [ 46%]
+tests/test_sqlshield.py::test_union_sqli_vulnerable_leaks[TC07_union_extract_db_and_version] PASSED [ 48%]
+tests/test_sqlshield.py::test_union_sqli_vulnerable_leaks[TC08_union_dump_plaintext_passwords] PASSED [ 51%]
+tests/test_sqlshield.py::test_union_sqli_vulnerable_leaks[TC09_union_extract_schema_tables] PASSED [ 53%]
+tests/test_sqlshield.py::test_union_sqli_secure_direct_blocked[TC07_union_extract_db_and_version] PASSED [ 56%]
+tests/test_sqlshield.py::test_union_sqli_secure_direct_blocked[TC08_union_dump_plaintext_passwords] PASSED [ 58%]
+tests/test_sqlshield.py::test_union_sqli_secure_direct_blocked[TC09_union_extract_schema_tables] PASSED [ 61%]
+tests/test_sqlshield.py::test_union_sqli_waf_blocked[TC07_union_extract_db_and_version] PASSED [ 64%]
+tests/test_sqlshield.py::test_union_sqli_waf_blocked[TC08_union_dump_plaintext_passwords] PASSED [ 66%]
+tests/test_sqlshield.py::test_union_sqli_waf_blocked[TC09_union_extract_schema_tables] PASSED [ 69%]
+tests/test_sqlshield.py::test_tc10_blind_boolean_true_vulnerable_succeeds PASSED [ 71%]
+tests/test_sqlshield.py::test_tc10_blind_boolean_true_secure_direct_blocked PASSED [ 74%]
+tests/test_sqlshield.py::test_tc10_blind_boolean_true_waf_blocked PASSED [ 76%]
+tests/test_sqlshield.py::test_tc11_blind_boolean_oracle_vulnerable_leaks PASSED [ 79%]
+tests/test_sqlshield.py::test_tc11_blind_boolean_oracle_secure_direct_blocked PASSED [ 82%]
+tests/test_sqlshield.py::test_tc11_blind_boolean_oracle_waf_blocked PASSED [ 84%]
+tests/test_sqlshield.py::test_tc12_blind_time_based_vulnerable_delays PASSED [ 87%]
+tests/test_sqlshield.py::test_tc12_blind_time_based_secure_direct_no_delay PASSED [ 89%]
+tests/test_sqlshield.py::test_tc12_blind_time_based_waf_blocked_no_delay PASSED [ 92%]
+tests/test_sqlshield.py::test_tc13_password_field_sqli_vulnerable_succeeds PASSED [ 94%]
+tests/test_sqlshield.py::test_tc13_password_field_sqli_secure_direct_blocked PASSED [ 97%]
+tests/test_sqlshield.py::test_tc13_password_field_sqli_waf_blocked PASSED [100%]
+
+- generated xml file: D:\3\Cyber\Omar e 3almy el gamed el gamel el mafe4 zyo el el kol by7bo number 1 wa 2 wa 3 wa 7agat ktera kda\Project\SQLShield\evidence\tests\run2.xml -
+============================= 39 passed in 6.34s ==============================
