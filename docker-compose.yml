@@ -1,0 +1,64 @@
+
+services:
+  vulnerable:
+    build: .
+    container_name: sqlshield-vulnerable
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./app/vulnerable:/var/www/html
+    depends_on:
+      - db
+    networks:
+      - sqlshield-network
+
+  secure:
+    build: .
+    container_name: sqlshield-secure
+    ports:
+      - "127.0.0.1:8083:80"
+    volumes:
+      - ./app/secure:/var/www/html
+    depends_on:
+      - db
+    networks:
+      - sqlshield-network
+
+  waf:
+    image: owasp/modsecurity-crs:apache
+    container_name: sqlshield-waf
+    ports:
+      - "127.0.0.1:8084:8080"
+    environment:
+      - SERVERNAME=localhost
+      - BACKEND=http://secure:80
+      - PORT=8080
+      - MODSEC_RULE_ENGINE=On
+      - BLOCKING_PARANOIA=1
+    volumes:
+      - ./waf/REQUEST-900-CUSTOM-SQLI.conf:/etc/modsecurity.d/owasp-crs/rules/REQUEST-900-CUSTOM-SQLI.conf:ro
+    depends_on:
+      - secure
+    networks:
+      - sqlshield-network
+
+  db:
+    image: mysql:8.0
+    container_name: sqlshield-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: sqlshield
+      MYSQL_USER: sqluser
+      MYSQL_PASSWORD: sqlpass
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - sqlshield-network
+
+volumes:
+  mysql_data:
+
+networks:
+  sqlshield-network:
+    driver: bridge
